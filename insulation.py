@@ -1,5 +1,7 @@
+# Define libraries
 from math import log, pi
 
+#Define variables
 r_pipe = 0.025        # m, outer radius of the bare pipe
 L = 1.0               # m, length being modeled
 k = 0.04              # W/(m K), insulation
@@ -9,6 +11,7 @@ T_air = 20.0          # deg C, far from the pipe
 Q_target = 12.0       # W, over length L
 delta_T = T_pipe - T_air
 
+#Create functions for resistance, heat loss, residual, slope, and main (solve_radius)
 def resistance(r):
     R_cond = log(r / r_pipe) / (2 * pi * k * L)
     R_conv = 1 / (h * 2 * pi * r * L)
